@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <div style="display:flex; justify-content:center; align-items:center; height: 100vh; color: var(--c-text);">
+    <p>Redirigiendo / Redirecting...</p>
+  </div>
+  
+  <script is:inline>
+    // Detect browser language and redirect
+    const userLang = navigator.language || navigator.userLanguage;
+    const langPrefix = userLang.startsWith('en') ? '/en' : '/es';
+    
+    // Check if the current path isn't already the target to avoid loop
+    if (window.location.pathname === '/') {
+      window.location.replace(langPrefix + '/');
+    }
+  </script>
+</Layout>

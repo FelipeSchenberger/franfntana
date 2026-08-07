@@ -1,0 +1,38 @@
+[
+  {
+    "year": "2024 – presente",
+    "title": "Doctorado en Psicología",
+    "institution": "Universidad Nacional",
+    "description": "Investigación en psicología del alto rendimiento deportivo y gestión del estrés competitivo.",
+    "type": "degree",
+    "current": true
+  },
+  {
+    "year": "2023",
+    "title": "Congreso Internacional de Psicología del Deporte",
+    "institution": "Asociación Latinoamericana de Psicología del Deporte",
+    "description": "Presentación de investigación sobre regulación emocional en deportistas de alto rendimiento.",
+    "type": "congress"
+  },
+  {
+    "year": "2022",
+    "title": "Licenciatura en Psicología",
+    "institution": "Universidad Nacional",
+    "description": "Especialización en Psicología de la Actividad Física y el Deporte.",
+    "type": "degree"
+  },
+  {
+    "year": "2022",
+    "title": "Curso de Especialización en Pádel y Rendimiento Mental",
+    "institution": "Instituto de Alto Rendimiento",
+    "description": "Formación específica en psicología aplicada al pádel y deportes de raqueta.",
+    "type": "course"
+  },
+  {
+    "year": "2021",
+    "title": "Certificación en Mindfulness Aplicado al Deporte",
+    "institution": "Centro de Psicología Deportiva",
+    "description": "Técnicas de atención plena para optimizar el rendimiento bajo presión.",
+    "type": "course"
+  }
+]

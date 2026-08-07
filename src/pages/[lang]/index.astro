@@ -1,0 +1,338 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { ui, defaultLang, useTranslations } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'es' } },
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params;
+const t = useTranslations(lang as keyof typeof ui);
+
+// Set HTML language attribute in layout by passing it?
+// Astro layout doesn't take props yet, but let's assume Layout uses Astro.currentLocale if needed.
+---
+
+<Layout lang={lang}>
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar__inner container">
+      <a href={`/${lang}/#inicio`} class="navbar__logo" aria-label="Franco Fontana — Inicio">
+        <div class="logo-mark">FF</div>
+        <div class="logo-text">
+          <span class="logo-name">Franco Fontana</span>
+          <span class="logo-title">{t('hero.badge')}</span>
+        </div>
+      </a>
+      <nav class="navbar__nav" id="nav-menu" aria-label="Navegación principal">
+        <a href={`/${lang}/#sobre-mi`} class="nav-link">{t('nav.about')}</a>
+        <a href={`/${lang}/#servicios`} class="nav-link">{t('nav.services')}</a>
+        <a href={`/${lang}/#formacion`} class="nav-link">{t('nav.formation')}</a>
+        <a href={`/${lang}/#padel`} class="nav-link">{t('nav.padel')}</a>
+        <a href={`/${lang}/#blog`} class="nav-link">{t('nav.blog')}</a>
+        <a href={`/${lang}/#contacto`} class="nav-link nav-link--cta">{t('nav.contact')}</a>
+      </nav>
+      
+      <div class="lang-switcher">
+        <a href="/es/" class={`lang-btn ${lang === 'es' ? 'is-active' : ''}`} aria-label="Español">ES</a>
+        <a href="/en/" class={`lang-btn ${lang === 'en' ? 'is-active' : ''}`} aria-label="English">EN</a>
+      </div>
+
+      <button class="navbar__burger" id="burger-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-label="Inicio">
+      <div class="hero__bg"></div>
+      <div class="hero__overlay"></div>
+      <div class="hero__content container">
+        <div class="hero__badge reveal-up">{t('hero.badge')}</div>
+        <h1 class="hero__title reveal-up">
+          {t('hero.title1')}<br/>
+          <em>{t('hero.title2')}</em>
+        </h1>
+        <p class="hero__subtitle reveal-up">
+          {t('hero.subtitle1')}<br/>
+          {t('hero.subtitle2')}
+        </p>
+        <div class="hero__actions reveal-up">
+          <a href={`/${lang}/#contacto`} class="btn btn--primary">{t('hero.cta1')}</a>
+          <a href={`/${lang}/#sobre-mi`} class="btn btn--ghost">{t('hero.cta2')}</a>
+        </div>
+        <p class="hero__tagline reveal-up">
+          {t('hero.tagline')}
+        </p>
+      </div>
+      <div class="hero__scroll-indicator" aria-hidden="true">
+        <div class="scroll-dot"></div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="section sobre-mi" id="sobre-mi" aria-labelledby="sobre-mi-title">
+      <div class="container sobre-mi__grid">
+        <div class="sobre-mi__image-wrap reveal-left">
+          <div class="sobre-mi__image-frame">
+            <div class="sobre-mi__image-placeholder" role="img" aria-label="Foto de Franco Fontana Vergara">
+              <div class="avatar-initials">FF</div>
+            </div>
+          </div>
+          <div class="sobre-mi__badge-floating">
+            <span class="badge-number">+5</span>
+            <span class="badge-label" set:html={t('about.exp').replace(' ', '<br/>')}></span>
+          </div>
+        </div>
+        <div class="sobre-mi__content reveal-right">
+          <span class="section-label">{t('about.label')}</span>
+          <h2 class="section-title" id="sobre-mi-title">
+            {t('about.title')}
+          </h2>
+          <p class="sobre-mi__bio">
+            {t('about.bio1')}
+          </p>
+          <p class="sobre-mi__bio">
+            {t('about.bio2')}
+          </p>
+          <div class="sobre-mi__tags">
+            <span class="tag">{t('about.tag1')}</span>
+            <span class="tag">{t('about.tag2')}</span>
+            <span class="tag">{t('about.tag3')}</span>
+            <span class="tag">{t('about.tag4')}</span>
+          </div>
+          <a href={`/${lang}/#contacto`} class="btn btn--primary btn--sm">{t('about.cta')}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section servicios" id="servicios" aria-labelledby="servicios-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">{t('services.label')}</span>
+          <h2 class="section-title" id="servicios-title">{t('services.title')}</h2>
+          <p class="section-subtitle">{t('services.subtitle')}</p>
+        </div>
+        <div class="servicios__grid">
+          <article class="service-card reveal-up" style="--delay: 0ms">
+            <div class="service-card__icon" aria-hidden="true">🧠</div>
+            <h3 class="service-card__title">{t('services.1.title')}</h3>
+            <p class="service-card__desc">{t('services.1.desc')}</p>
+            <div class="service-card__arrow" aria-hidden="true">→</div>
+          </article>
+          <article class="service-card reveal-up" style="--delay: 100ms">
+            <div class="service-card__icon" aria-hidden="true">🏥</div>
+            <h3 class="service-card__title">{t('services.2.title')}</h3>
+            <p class="service-card__desc">{t('services.2.desc')}</p>
+            <div class="service-card__arrow" aria-hidden="true">→</div>
+          </article>
+          <article class="service-card reveal-up" style="--delay: 200ms">
+            <div class="service-card__icon" aria-hidden="true">👥</div>
+            <h3 class="service-card__title">{t('services.3.title')}</h3>
+            <p class="service-card__desc">{t('services.3.desc')}</p>
+            <div class="service-card__arrow" aria-hidden="true">→</div>
+          </article>
+          <article class="service-card reveal-up" style="--delay: 300ms">
+            <div class="service-card__icon" aria-hidden="true">🎤</div>
+            <h3 class="service-card__title">{t('services.4.title')}</h3>
+            <p class="service-card__desc">{t('services.4.desc')}</p>
+            <div class="service-card__arrow" aria-hidden="true">→</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN -->
+    <section class="section formacion" id="formacion" aria-labelledby="formacion-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">{t('formation.label')}</span>
+          <h2 class="section-title" id="formacion-title">{t('formation.title')}</h2>
+          <p class="section-subtitle">{t('formation.subtitle')}</p>
+        </div>
+        <div class="timeline" id="timeline-container" role="list" aria-label="Línea de tiempo académica">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PADEL SECTION -->
+    <section class="section padel" id="padel" aria-labelledby="padel-title">
+      <div class="padel__bg" aria-hidden="true"></div>
+      <div class="padel__overlay" aria-hidden="true"></div>
+      <div class="container padel__content">
+        <div class="padel__text reveal-up">
+          <span class="section-label section-label--light">{t('padel.label')}</span>
+          <h2 class="section-title section-title--light" id="padel-title">
+            {t('padel.title1')}<br/>{t('padel.title2')}
+          </h2>
+          <p class="padel__desc">
+            {t('padel.desc')}
+          </p>
+          <ul class="padel__list">
+            <li>{t('padel.li1')}</li>
+            <li>{t('padel.li2')}</li>
+            <li>{t('padel.li3')}</li>
+            <li>{t('padel.li4')}</li>
+          </ul>
+          <a href={`/${lang}/#contacto`} class="btn btn--primary btn--sm">{t('padel.cta')}</a>
+        </div>
+        <div class="padel__stats reveal-right">
+          <div class="stat-card">
+            <div class="stat-number" data-target="100">0</div>
+            <div class="stat-label">{t('padel.stat1')}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="5">0</div>
+            <div class="stat-label">{t('padel.stat2')}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="3">0</div>
+            <div class="stat-label">{t('padel.stat3')}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="section blog" id="blog" aria-labelledby="blog-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">{t('blog.label')}</span>
+          <h2 class="section-title" id="blog-title">{t('blog.title')}</h2>
+          <p class="section-subtitle">{t('blog.subtitle')}</p>
+        </div>
+        <div class="blog__grid" id="articles-grid" role="list" aria-label="Artículos del blog">
+          <!-- Populated by JS -->
+        </div>
+        <div class="blog__cta">
+          <a href={`/${lang}/#contacto`} class="btn btn--ghost">{t('blog.cta')}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section contacto" id="contacto" aria-labelledby="contacto-title">
+      <div class="container contacto__grid">
+        <div class="contacto__info reveal-left">
+          <span class="section-label">{t('contact.label')}</span>
+          <h2 class="section-title" id="contacto-title">{t('contact.title')}</h2>
+          <p class="contacto__desc">{t('contact.desc')}</p>
+          <ul class="contacto__channels" aria-label="Canales de contacto">
+            <li class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">📱</span>
+              <div>
+                <strong>WhatsApp</strong>
+                <a href="https://wa.me/549XXXXXXXXXX" class="contact-item__link" target="_blank" rel="noopener noreferrer">{t('contact.whatsapp')}</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">📸</span>
+              <div>
+                <strong>Instagram</strong>
+                <a href="https://instagram.com/psico.fontana" class="contact-item__link" target="_blank" rel="noopener noreferrer">@psico.fontana</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">📧</span>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:contacto@francofontana.com.ar" class="contact-item__link">contacto@francofontana.com.ar</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="contacto__form-wrap reveal-right">
+          <form class="contact-form" id="contact-form" novalidate aria-label="Formulario de contacto">
+            <div class="form-group">
+              <label for="nombre" class="form-label">{t('form.name')} <span aria-hidden="true">*</span></label>
+              <input type="text" id="nombre" name="nombre" class="form-input" placeholder={t('form.name.ph')} required autocomplete="given-name" />
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">{t('form.email')} <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" class="form-input" placeholder={t('form.email.ph')} required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="deporte" class="form-label">{t('form.sport')}</label>
+              <select id="deporte" name="deporte" class="form-input form-select">
+                <option value="">{t('form.sport.opt0')}</option>
+                <option value="padel">{t('form.sport.opt1')}</option>
+                <option value="tenis">{t('form.sport.opt2')}</option>
+                <option value="otro-raqueta">{t('form.sport.opt3')}</option>
+                <option value="otro">{t('form.sport.opt4')}</option>
+                <option value="clinico">{t('form.sport.opt5')}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje" class="form-label">{t('form.msg')} <span aria-hidden="true">*</span></label>
+              <textarea id="mensaje" name="mensaje" class="form-input form-textarea" placeholder={t('form.msg.ph')} required rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full" id="submit-btn">
+              {t('form.submit')}
+            </button>
+            <p class="form-note">{t('form.note')}</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="logo-mark logo-mark--sm">FF</div>
+        <div>
+          <p class="footer__name">Franco Fontana Vergara</p>
+          <p class="footer__subtitle-text">{t('footer.title')}</p>
+        </div>
+      </div>
+      <nav class="footer__nav" aria-label="Links del footer">
+        <a href={`/${lang}/#sobre-mi`}>{t('nav.about')}</a>
+        <a href={`/${lang}/#servicios`}>{t('nav.services')}</a>
+        <a href={`/${lang}/#formacion`}>{t('nav.formation')}</a>
+        <a href={`/${lang}/#padel`}>{t('nav.padel')}</a>
+        <a href={`/${lang}/#blog`}>{t('nav.blog')}</a>
+        <a href={`/${lang}/#contacto`}>{t('nav.contact')}</a>
+      </nav>
+      <div class="footer__social" aria-label="Redes sociales">
+        <a href="https://instagram.com/psico.fontana" target="_blank" rel="noopener noreferrer" aria-label="Instagram @psico.fontana">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;">
+        <a href="https://www.instagram.com/devrow.software/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          <div style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 2.25rem; letter-spacing: -0.025em; display: flex; align-items: center;">
+            <span style="color: var(--c-text);">Dev</span>
+            <span style="color: var(--c-accent);">row</span>
+          </div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.5); text-transform: uppercase; margin-top: 0.25rem;">
+            {t('devrow.subtitle')}
+          </div>
+        </a>
+        <p style="margin: 0;">&copy; {new Date().getFullYear()} Devrow. {t('footer.rights')}</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp floating button -->
+  <a href="https://wa.me/549XXXXXXXXXX" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label={t('footer.wa')}>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <script src="/scripts/main.js" is:inline></script>
+</Layout>

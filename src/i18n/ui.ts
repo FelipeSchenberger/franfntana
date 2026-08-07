@@ -1,0 +1,193 @@
+export const languages = {
+  es: 'Español',
+  en: 'English',
+};
+
+export const defaultLang = 'es';
+
+export const ui = {
+  es: {
+    'nav.about': 'Sobre Mí',
+    'nav.services': 'Servicios',
+    'nav.formation': 'Formación',
+    'nav.padel': 'Pádel',
+    'nav.blog': 'Blog',
+    'nav.contact': 'Contacto',
+    
+    'hero.badge': 'Psicología del Deporte',
+    'hero.title1': 'Tu mente es',
+    'hero.title2': 'tu mejor aliada',
+    'hero.subtitle1': 'El talento físico te lleva a la cancha,',
+    'hero.subtitle2': 'pero la fortaleza mental te consagra.',
+    'hero.cta1': 'Trabajemos juntos',
+    'hero.cta2': 'Conocerme',
+    'hero.tagline': '"El alto rendimiento no es casualidad, se entrena."',
+    
+    'about.label': 'Sobre Mí',
+    'about.title': 'Lic. Franco Fontana Vergara',
+    'about.exp': 'años de experiencia',
+    'about.bio1': 'Soy Licenciado en Psicología de la Actividad Física y del Deporte, con foco en el alto rendimiento. Mi objetivo es hacer que tu mente sea tu mayor aliada conectada con tu cuerpo, optimizando tu rendimiento y consistencia en disciplinas deportivas.',
+    'about.bio2': 'Trabajar la mente no es un lujo reservado a élites: es una herramienta accesible y necesaria para cualquier deportista que quiera llegar más lejos. Humanizar el alto rendimiento no es una utopía.',
+    'about.tag1': '🧠 Psicología del Deporte',
+    'about.tag2': '🎾 Deportes de Raqueta',
+    'about.tag3': '🏓 Pádel',
+    'about.tag4': '🎓 Doctorado en curso',
+    'about.cta': 'Empecemos →',
+    
+    'services.label': 'Servicios',
+    'services.title': '¿En qué puedo ayudarte?',
+    'services.subtitle': 'Trabajo con deportistas individuales y equipos en todos los niveles de rendimiento.',
+    'services.1.title': 'Psicología del Deporte',
+    'services.1.desc': 'Acompañamiento individual para optimizar tu rendimiento mental: concentración, confianza, gestión de la presión y motivación.',
+    'services.2.title': 'Psicología Clínica',
+    'services.2.desc': 'Atención psicológica clínica general. Ansiedad, estrés, bienestar emocional y procesos terapéuticos individuales.',
+    'services.3.title': 'Equipos Deportivos',
+    'services.3.desc': 'Cohesión grupal, liderazgo, comunicación y clima de equipo para potenciar el rendimiento colectivo.',
+    'services.4.title': 'Charlas y Talleres',
+    'services.4.desc': 'Charlas motivacionales y talleres de psicología del deporte para clubes, instituciones educativas y empresas.',
+    
+    'formation.label': 'Formación Académica',
+    'formation.title': 'Mi trayectoria',
+    'formation.subtitle': 'Formación continua en el cruce entre ciencia, deporte y desarrollo humano.',
+    
+    'padel.label': 'Especialización',
+    'padel.title1': 'Pádel &',
+    'padel.title2': 'Deportes de Raqueta',
+    'padel.desc': 'Los deportes de raqueta combinan velocidad de reacción, anticipación táctica y gestión emocional en fracciones de segundo. Me especializo en el trabajo mental específico para padelistas y tenistas de todos los niveles.',
+    'padel.li1': 'Control de la presión en momentos críticos (tie-break, punto decisivo)',
+    'padel.li2': 'Gestión de errores y resiliencia competitiva',
+    'padel.li3': 'Foco y concentración bajo presión',
+    'padel.li4': 'Rutinas previas al punto / entre games',
+    'padel.cta': 'Quiero mejorar mi juego mental →',
+    'padel.stat1': '% Compromiso con cada deportista',
+    'padel.stat2': 'Años especializándome en deporte',
+    'padel.stat3': 'Disciplinas de raqueta abordadas',
+    
+    'blog.label': 'Blog',
+    'blog.title': 'Artículos y Reflexiones',
+    'blog.subtitle': 'Contenido sobre psicología deportiva, rendimiento mental y bienestar del deportista.',
+    'blog.cta': 'Ver todos los artículos',
+    
+    'contact.label': 'Contacto',
+    'contact.title': '¿Listo para llevar tu juego al siguiente nivel?',
+    'contact.desc': 'Escribime y comenzamos a trabajar juntos. Primera consulta sin compromiso.',
+    'contact.whatsapp': 'Escribime directo',
+    
+    'form.name': 'Nombre',
+    'form.name.ph': 'Tu nombre',
+    'form.email': 'Email',
+    'form.email.ph': 'tu@email.com',
+    'form.sport': 'Deporte / Actividad',
+    'form.sport.opt0': 'Seleccioná tu deporte...',
+    'form.sport.opt1': 'Pádel',
+    'form.sport.opt2': 'Tenis',
+    'form.sport.opt3': 'Otro deporte de raqueta',
+    'form.sport.opt4': 'Otro deporte',
+    'form.sport.opt5': 'Consulta clínica',
+    'form.msg': 'Mensaje',
+    'form.msg.ph': 'Contame un poco sobre lo que querés trabajar...',
+    'form.submit': 'Enviar mensaje',
+    'form.note': 'Te respondo en menos de 24 horas.',
+    
+    'footer.title': 'Lic. en Psicología del Deporte',
+    'footer.rights': 'Todos los derechos reservados.',
+    'footer.wa': 'Contactar por WhatsApp',
+    
+    'devrow.subtitle': 'Software - Marketing - Social Network'
+  },
+  en: {
+    'nav.about': 'About Me',
+    'nav.services': 'Services',
+    'nav.formation': 'Formation',
+    'nav.padel': 'Padel',
+    'nav.blog': 'Blog',
+    'nav.contact': 'Contact',
+    
+    'hero.badge': 'Sport Psychology',
+    'hero.title1': 'Your mind is',
+    'hero.title2': 'your best ally',
+    'hero.subtitle1': 'Physical talent takes you to the court,',
+    'hero.subtitle2': 'but mental strength makes you a champion.',
+    'hero.cta1': "Let's work together",
+    'hero.cta2': 'Know me',
+    'hero.tagline': '"High performance is not a coincidence, it is trained."',
+    
+    'about.label': 'About Me',
+    'about.title': 'Lic. Franco Fontana Vergara',
+    'about.exp': 'years of experience',
+    'about.bio1': 'I am a graduate in Physical Activity and Sport Psychology, with a focus on high performance. My goal is to make your mind your greatest ally connected with your body, optimizing your performance and consistency in sports.',
+    'about.bio2': 'Working on the mind is not a luxury reserved for elites: it is an accessible and necessary tool for any athlete who wants to go further. Humanizing high performance is not a utopia.',
+    'about.tag1': '🧠 Sport Psychology',
+    'about.tag2': '🎾 Racket Sports',
+    'about.tag3': '🏓 Padel',
+    'about.tag4': '🎓 PhD Candidate',
+    'about.cta': "Let's begin →",
+    
+    'services.label': 'Services',
+    'services.title': 'How can I help you?',
+    'services.subtitle': 'I work with individual athletes and teams at all performance levels.',
+    'services.1.title': 'Sport Psychology',
+    'services.1.desc': 'Individual accompaniment to optimize your mental performance: concentration, confidence, pressure management, and motivation.',
+    'services.2.title': 'Clinical Psychology',
+    'services.2.desc': 'General clinical psychological care. Anxiety, stress, emotional well-being, and individual therapeutic processes.',
+    'services.3.title': 'Sports Teams',
+    'services.3.desc': 'Group cohesion, leadership, communication, and team climate to boost collective performance.',
+    'services.4.title': 'Talks and Workshops',
+    'services.4.desc': 'Motivational talks and sport psychology workshops for clubs, educational institutions, and companies.',
+    
+    'formation.label': 'Academic Formation',
+    'formation.title': 'My background',
+    'formation.subtitle': 'Continuous training at the intersection of science, sport, and human development.',
+    
+    'padel.label': 'Specialization',
+    'padel.title1': 'Padel &',
+    'padel.title2': 'Racket Sports',
+    'padel.desc': 'Racket sports combine reaction speed, tactical anticipation, and emotional management in split seconds. I specialize in specific mental work for padel and tennis players of all levels.',
+    'padel.li1': 'Pressure control in critical moments (tie-break, decisive point)',
+    'padel.li2': 'Error management and competitive resilience',
+    'padel.li3': 'Focus and concentration under pressure',
+    'padel.li4': 'Pre-point / between games routines',
+    'padel.cta': 'I want to improve my mental game →',
+    'padel.stat1': '% Commitment to each athlete',
+    'padel.stat2': 'Years specializing in sports',
+    'padel.stat3': 'Racket disciplines addressed',
+    
+    'blog.label': 'Blog',
+    'blog.title': 'Articles and Reflections',
+    'blog.subtitle': 'Content on sports psychology, mental performance, and athlete well-being.',
+    'blog.cta': 'View all articles',
+    
+    'contact.label': 'Contact',
+    'contact.title': 'Ready to take your game to the next level?',
+    'contact.desc': 'Write to me and we start working together. First consultation with no obligation.',
+    'contact.whatsapp': 'Message me directly',
+    
+    'form.name': 'Name',
+    'form.name.ph': 'Your name',
+    'form.email': 'Email',
+    'form.email.ph': 'you@email.com',
+    'form.sport': 'Sport / Activity',
+    'form.sport.opt0': 'Select your sport...',
+    'form.sport.opt1': 'Padel',
+    'form.sport.opt2': 'Tennis',
+    'form.sport.opt3': 'Other racket sport',
+    'form.sport.opt4': 'Other sport',
+    'form.sport.opt5': 'Clinical consultation',
+    'form.msg': 'Message',
+    'form.msg.ph': 'Tell me a bit about what you want to work on...',
+    'form.submit': 'Send message',
+    'form.note': 'I will respond in less than 24 hours.',
+    
+    'footer.title': 'Sport Psychology Graduate',
+    'footer.rights': 'All rights reserved.',
+    'footer.wa': 'Contact via WhatsApp',
+    
+    'devrow.subtitle': 'Software - Marketing - Social Network'
+  },
+} as const;
+
+export function useTranslations(lang: keyof typeof ui) {
+  return function t(key: keyof typeof ui[typeof defaultLang]) {
+    return ui[lang][key] || ui[defaultLang][key];
+  }
+}

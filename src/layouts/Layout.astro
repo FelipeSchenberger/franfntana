@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  lang?: string;
+  title?: string;
+  description?: string;
+}
+
+const { 
+  lang = 'es',
+  title = 'Franco Fontana Vergara — Psicólogo del Deporte',
+  description = 'Lic. Franco Fontana Vergara, Psicólogo especializado en la Actividad Física y el Deporte. Especialista en pádel y deportes de raqueta. Optimizá tu rendimiento mental.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+        <meta name="color-scheme" content="dark" />
+        <link rel="manifest" href="/manifest.json" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <!-- Structured Data (JSON-LD) para SEO -->
+        <script type="application/ld+json" is:inline>
+          {
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            "name": "Franco Fontana Vergara",
+            "image": "https://tu-dominio.com/assets/hero.png",
+            "description": "Licenciado en Psicología de la Actividad Física y del Deporte. Especialista en alto rendimiento y deportes de raqueta.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Buenos Aires",
+              "addressCountry": "AR"
+            },
+            "url": "https://tu-dominio.com",
+            "sameAs": [
+              "https://www.linkedin.com/in/franco-fontana-vergara-008272186/",
+              "https://www.instagram.com/lic.francofontana/"
+            ]
+          }
+        </script>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
