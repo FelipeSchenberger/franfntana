@@ -25,13 +25,20 @@ export const ui = {
     
     'about.label': 'Sobre Mí',
     'about.title': 'Lic. Franco Fontana Vergara',
-    'about.exp': 'años de experiencia',
+    'about.exp': 'año de experiencia',
+    'about.toggle.clinic': '🛋️ Consultorio',
+    'about.toggle.field': '👟 En Cancha',
+    'about.field.tooltip': '¡Conocé mi trabajo de campo!',
     'about.bio1': 'Soy Licenciado en Psicología de la Actividad Física y del Deporte, con foco en el alto rendimiento. Mi objetivo es hacer que tu mente sea tu mayor aliada conectada con tu cuerpo, optimizando tu rendimiento y consistencia en disciplinas deportivas.',
     'about.bio2': 'Trabajar la mente no es un lujo reservado a élites: es una herramienta accesible y necesaria para cualquier deportista que quiera llegar más lejos. Humanizar el alto rendimiento no es una utopía.',
+    'about.field.bio1': 'El psicólogo, en tu terreno. Mi trabajo no termina en la puerta del consultorio. Sé que la verdadera presión se vive con las zapatillas puestas y la raqueta en la mano.',
+    'about.field.bio2': 'Por eso, te acompaño directamente en tus entrenamientos y torneos. Observo tu lenguaje corporal, tus rutinas entre puntos y cómo gestionas la frustración en tiempo real. Al estar en la cancha, trabajamos la fortaleza mental exactamente donde la necesitas, ajustando tácticas emocionales en el fragor del partido.',
     'about.tag1': '🧠 Psicología del Deporte',
     'about.tag2': '🎾 Deportes de Raqueta',
-    'about.tag3': '🏓 Pádel',
-    'about.tag4': '🎓 Doctorado en curso',
+    'about.tag3': '⚡ Estrés',
+    'about.tag4': '🌱 Bienestar',
+    'about.tag5': '🚀 Alto Rendimiento',
+    'about.tag6': '🔥 Motivación',
     'about.cta': 'Empecemos →',
     
     'services.label': 'Servicios',
@@ -93,7 +100,7 @@ export const ui = {
     'footer.rights': 'Todos los derechos reservados.',
     'footer.wa': 'Contactar por WhatsApp',
     
-    'devrow.subtitle': 'Software - Marketing - Social Network'
+    'devrow.subtitle': 'Software - Automatización - IA'
   },
   en: {
     'nav.about': 'About Me',
@@ -114,13 +121,20 @@ export const ui = {
     
     'about.label': 'About Me',
     'about.title': 'Lic. Franco Fontana Vergara',
-    'about.exp': 'years of experience',
-    'about.bio1': 'I am a graduate in Physical Activity and Sport Psychology, with a focus on high performance. My goal is to make your mind your greatest ally connected with your body, optimizing your performance and consistency in sports.',
+    'about.exp': 'year of experience',
+    'about.toggle.clinic': '🛋️ Clinic',
+    'about.toggle.field': '👟 On Court',
+    'about.field.tooltip': 'Discover my field work!',
+    'about.bio1': 'I have a degree in Sport and Exercise Psychology, focused on high performance. My goal is to make your mind your greatest ally connected with your body, optimizing your performance and consistency in sports.',
     'about.bio2': 'Working on the mind is not a luxury reserved for elites: it is an accessible and necessary tool for any athlete who wants to go further. Humanizing high performance is not a utopia.',
+    'about.field.bio1': 'The psychologist, on your ground. My work does not end at the office door. I know that real pressure is experienced with your sneakers on and your racket in hand.',
+    'about.field.bio2': 'That is why I accompany you directly in your training sessions and tournaments. I observe your body language, your routines between points, and how you manage frustration in real time. Being on the court, we work on mental toughness right where you need it, adjusting emotional tactics in the heat of the match.',
     'about.tag1': '🧠 Sport Psychology',
     'about.tag2': '🎾 Racket Sports',
-    'about.tag3': '🏓 Padel',
-    'about.tag4': '🎓 PhD Candidate',
+    'about.tag3': '⚡ Stress',
+    'about.tag4': '🌱 Well-being',
+    'about.tag5': '🚀 High Performance',
+    'about.tag6': '🔥 Motivation',
     'about.cta': "Let's begin →",
     
     'services.label': 'Services',
@@ -182,7 +196,7 @@ export const ui = {
     'footer.rights': 'All rights reserved.',
     'footer.wa': 'Contact via WhatsApp',
     
-    'devrow.subtitle': 'Software - Marketing - Social Network'
+    'devrow.subtitle': 'Software - Automation - AI'
   },
 } as const;
 

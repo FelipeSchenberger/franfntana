@@ -1,38 +1,44 @@
 [
   {
-    "year": "2024 – presente",
-    "title": "Doctorado en Psicología",
-    "institution": "Universidad Nacional",
-    "description": "Investigación en psicología del alto rendimiento deportivo y gestión del estrés competitivo.",
-    "type": "degree",
-    "current": true
+    "year": "2023 – 2025",
+    "title": "Trabajador de Apoyo en Salud Mental",
+    "institution": "Centro de salud mental \"El despertar\", Entre Ríos, Argentina",
+    "description": "Coordinación de actividades terapéuticas, soporte operativo directo al equipo profesional multidisciplinar, entrevistas de admisión y tramitación de altas.",
+    "type": "experience"
+  },
+  {
+    "year": "2025 – 2026",
+    "title": "Especialización en Psicología del Rendimiento y Deporte",
+    "institution": "Universitat Jaume I (UJI), Castellón de la Plana, España",
+    "description": "Formación especializada: Herramientas aplicadas al rendimiento deportivo, fisiología del esfuerzo, planificación del entrenamiento e intervenciones en salud.",
+    "type": "degree"
+  },
+  {
+    "year": "2026",
+    "title": "XIX Congreso Nacional de Psicología de la Actividad Física y del Deporte",
+    "institution": "Universitat Jaume I, España",
+    "description": "Ponente: Presentación de póster científico enfocado en la \"Salud mental en jugadores de pádel de alto rendimiento\". Parte del Comité Organizador.",
+    "type": "congress"
   },
   {
     "year": "2023",
-    "title": "Congreso Internacional de Psicología del Deporte",
-    "institution": "Asociación Latinoamericana de Psicología del Deporte",
-    "description": "Presentación de investigación sobre regulación emocional en deportistas de alto rendimiento.",
+    "title": "Congreso Internacional de la Psicología en el Deporte",
+    "institution": "Solcpad, Universidad de Palermo",
+    "description": "Participación en el congreso internacional.",
     "type": "congress"
   },
   {
     "year": "2022",
+    "title": "Seminario de Cine y Psicoanálisis",
+    "institution": "Universidad del Museo Social Argentino",
+    "description": "Seminario sobre la intersección entre el psicoanálisis y el análisis cinematográfico.",
+    "type": "course"
+  },
+  {
+    "year": "2021 – 2026",
     "title": "Licenciatura en Psicología",
-    "institution": "Universidad Nacional",
-    "description": "Especialización en Psicología de la Actividad Física y el Deporte.",
+    "institution": "Universidad del Museo Social Argentino (UMSA), Buenos Aires",
+    "description": "Formación integral con foco en Psicología de la Actividad Física y del Deporte, Psicología Clínica y Diseños de Investigación.",
     "type": "degree"
-  },
-  {
-    "year": "2022",
-    "title": "Curso de Especialización en Pádel y Rendimiento Mental",
-    "institution": "Instituto de Alto Rendimiento",
-    "description": "Formación específica en psicología aplicada al pádel y deportes de raqueta.",
-    "type": "course"
-  },
-  {
-    "year": "2021",
-    "title": "Certificación en Mindfulness Aplicado al Deporte",
-    "institution": "Centro de Psicología Deportiva",
-    "description": "Técnicas de atención plena para optimizar el rendimiento bajo presión.",
-    "type": "course"
   }
 ]

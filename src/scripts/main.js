@@ -117,6 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let tipoDisplay = 'Curso';
         if(item.type === 'degree') tipoDisplay = 'Título';
         if(item.type === 'congress') tipoDisplay = 'Congreso';
+        if(item.type === 'experience') tipoDisplay = 'Experiencia';
 
         html += `
           <div class="timeline-item ${isCurrent} reveal-left" style="--delay: ${delay}ms">
@@ -236,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         waText += `\n\nMensaje:\n${mensaje}`;
 
-        const waUrl = `https://wa.me/5491100000000?text=${encodeURIComponent(waText)}`;
+        const waUrl = `https://wa.me/34614340661?text=${encodeURIComponent(waText)}`;
 
         // Mostrar estado brevemente y redirigir
         submitBtn.textContent = 'Redirigiendo a WhatsApp...';

@@ -188,6 +188,115 @@ document.addEventListener('DOMContentLoaded', () => {
   renderFormation();
   renderArticles();
 
+  // --- INTERACCIÓN SECCIÓN SOBRE MÍ (Toggle Consultorio / Cancha) ---
+  const initAboutToggle = () => {
+    const aboutSection = document.getElementById('sobre-mi');
+    const toggle = document.querySelector('.about-toggle');
+    const toggleBtns = document.querySelectorAll('.about-toggle__btn');
+    const aboutCard = document.getElementById('about-card');
+    const bioContents = document.querySelectorAll('.sobre-mi__bio-content');
+    const tooltip = document.getElementById('about-tooltip');
+    
+    if (!toggle || !aboutCard) return;
+
+    let hasInteracted = false;
+
+    // Cambiar de modo
+    const setMode = (mode) => {
+      const isField = mode === 'field';
+
+      // Actualizar estado visual y de accesibilidad del toggle
+      toggle.classList.toggle('is-field-active', isField);
+
+      toggleBtns.forEach(btn => {
+        const btnMode = btn.getAttribute('data-mode');
+        const isActive = btnMode === mode;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.setAttribute('tabindex', isActive ? '0' : '-1');
+        
+        // Quitar pulse del botón una vez que se interactuó
+        if (btnMode === 'field' && isField) {
+          btn.classList.remove('has-pulse');
+        }
+      });
+
+      // Flip 3D de la tarjeta
+      aboutCard.classList.toggle('is-flipped', isField);
+
+      // Alternar textos de bio con animación suave
+      bioContents.forEach(content => {
+        const contentMode = content.getAttribute('data-mode');
+        if (contentMode === mode) {
+          content.hidden = false;
+          requestAnimationFrame(() => {
+            content.classList.add('is-active');
+          });
+        } else {
+          content.classList.remove('is-active');
+          setTimeout(() => {
+            if (!content.classList.contains('is-active')) {
+              content.hidden = true;
+            }
+          }, 400);
+        }
+      });
+
+      // Ocultar tooltip
+      if (tooltip) {
+        tooltip.classList.remove('is-visible');
+      }
+    };
+
+    // Event listeners para los botones
+    toggleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        hasInteracted = true;
+        const mode = btn.getAttribute('data-mode');
+        setMode(mode);
+      });
+
+      // Soporte para navegación accesible por teclado (flechas)
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const targetMode = btn.getAttribute('data-mode') === 'clinic' ? 'field' : 'clinic';
+          const targetBtn = document.querySelector(`.about-toggle__btn[data-mode="${targetMode}"]`);
+          if (targetBtn) {
+            hasInteracted = true;
+            targetBtn.focus();
+            setMode(targetMode);
+          }
+        }
+      });
+    });
+
+    // Tooltip activado con scroll al llegar a la sección Sobre Mí
+    if (tooltip && aboutSection) {
+      const tooltipObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !hasInteracted) {
+            setTimeout(() => {
+              if (!hasInteracted) {
+                tooltip.classList.add('is-visible');
+                // Auto ocultar tras 4.5 segundos
+                setTimeout(() => {
+                  tooltip.classList.remove('is-visible');
+                }, 4500);
+              }
+            }, 1200);
+            tooltipObserver.unobserve(aboutSection);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      tooltipObserver.observe(aboutSection);
+    }
+  };
+
+  // Inicializar toggle sobre mí
+  initAboutToggle();
+
   // --- VALIDACIÓN DE FORMULARIO DE CONTACTO ---
   const contactForm = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
