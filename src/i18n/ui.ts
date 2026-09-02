@@ -23,6 +23,8 @@ export const ui = {
     'hero.cta2': 'Conocerme',
     'hero.tagline': '"El alto rendimiento no es casualidad, se entrena."',
     
+    'partners.title': 'Lugares con los que trabajé',
+    
     'about.label': 'Sobre Mí',
     'about.title': 'Lic. Franco Fontana Vergara',
     'about.exp': 'año de experiencia',
@@ -118,6 +120,8 @@ export const ui = {
     'hero.cta1': "Let's work together",
     'hero.cta2': 'Know me',
     'hero.tagline': '"High performance is not a coincidence, it is trained."',
+    
+    'partners.title': 'Places I have worked with',
     
     'about.label': 'About Me',
     'about.title': 'Lic. Franco Fontana Vergara',

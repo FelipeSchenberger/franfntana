@@ -72,6 +72,7 @@ const t = useTranslations(lang as keyof typeof ui);
       </div>
     </section>
 
+
     <!-- SOBRE MÍ -->
     <section class="section sobre-mi" id="sobre-mi" aria-labelledby="sobre-mi-title">
       <div class="container sobre-mi__grid">
@@ -278,7 +279,16 @@ const t = useTranslations(lang as keyof typeof ui);
         </div>
       </div>
     </section>
-
+        <!-- PARTNERS -->
+    <section class="section partners reveal-up" aria-label="Lugares con los que trabajé">
+      <div class="container">
+        <p class="partners__title">{t('partners.title')}</p>
+        <div class="partners__logos">
+          <img src="/roca.webp" alt="Roca Logo" class="partners__logo" loading="lazy" />
+          <img src="/parque.webp" alt="Parque Logo" class="partners__logo" loading="lazy" />
+        </div>
+      </div>
+    </section>
     <!-- CONTACTO -->
     <section class="section contacto" id="contacto" aria-labelledby="contacto-title">
       <div class="container">

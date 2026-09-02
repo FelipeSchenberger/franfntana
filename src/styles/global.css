@@ -440,6 +440,69 @@ ul, ol { list-style: none; }
   100% { transform: translateY(200%); }
 }
 
+/* ── PARTNERS ──────────────────────────────── */
+.partners {
+  background: var(--c-bg);
+  padding-block: var(--sp-12);
+  border-bottom: 1px solid var(--c-border);
+}
+.partners__title {
+  text-align: center;
+  font-size: var(--fz-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-text-3);
+  margin-bottom: var(--sp-6);
+}
+.partners__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-10);
+}
+.partners__logo {
+  height: 110px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.5;
+  filter: grayscale(100%);
+  transition: all var(--dur-base) var(--ease);
+  animation: logoAlternate 4s ease-in-out infinite;
+}
+.partners__logo:nth-child(1) {
+  animation-delay: 0s;
+}
+.partners__logo:nth-child(2) {
+  animation-delay: 2s;
+}
+.partners__logo:hover {
+  animation-play-state: paused;
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+@keyframes logoAlternate {
+  0%, 45% {
+    opacity: 1;
+    filter: grayscale(0%);
+    transform: scale(1.05);
+  }
+  50%, 95% {
+    opacity: 0.4;
+    filter: grayscale(100%);
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    filter: grayscale(0%);
+    transform: scale(1.05);
+  }
+}
+
+
 /* ── SOBRE MÍ ──────────────────────────────── */
 .sobre-mi { background: var(--c-bg-2); position: relative; overflow: hidden; }
 .sobre-mi__grid {
