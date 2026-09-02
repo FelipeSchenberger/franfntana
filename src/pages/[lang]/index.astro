@@ -59,17 +59,13 @@ const t = useTranslations(lang as keyof typeof ui);
           {t('hero.title1')}<br/>
           <em>{t('hero.title2')}</em>
         </h1>
-        <p class="hero__subtitle reveal-up">
-          {t('hero.subtitle1')}<br/>
-          {t('hero.subtitle2')}
+        <p class="hero__tagline reveal-up">
+          {t('hero.tagline')}
         </p>
         <div class="hero__actions reveal-up">
           <a href={`/${lang}/#contacto`} class="btn btn--primary">{t('hero.cta1')}</a>
           <a href={`/${lang}/#sobre-mi`} class="btn btn--ghost">{t('hero.cta2')}</a>
         </div>
-        <p class="hero__tagline reveal-up">
-          {t('hero.tagline')}
-        </p>
       </div>
       <div class="hero__scroll-indicator" aria-hidden="true">
         <div class="scroll-dot"></div>
@@ -285,10 +281,13 @@ const t = useTranslations(lang as keyof typeof ui);
 
     <!-- CONTACTO -->
     <section class="section contacto" id="contacto" aria-labelledby="contacto-title">
-      <div class="container contacto__grid">
-        <div class="contacto__info reveal-left">
+      <div class="container">
+        <div class="section-header">
           <span class="section-label">{t('contact.label')}</span>
           <h2 class="section-title" id="contacto-title">{t('contact.title')}</h2>
+        </div>
+        <div class="contacto__grid">
+        <div class="contacto__info reveal-left">
           <p class="contacto__desc">{t('contact.desc')}</p>
           <ul class="contacto__channels" aria-label="Canales de contacto">
             <li>
@@ -327,10 +326,6 @@ const t = useTranslations(lang as keyof typeof ui);
               <input type="text" id="nombre" name="nombre" class="form-input" placeholder={t('form.name.ph')} required autocomplete="given-name" />
             </div>
             <div class="form-group">
-              <label for="email" class="form-label">{t('form.email')} <span aria-hidden="true">*</span></label>
-              <input type="email" id="email" name="email" class="form-input" placeholder={t('form.email.ph')} required autocomplete="email" />
-            </div>
-            <div class="form-group">
               <label for="deporte" class="form-label">{t('form.sport')}</label>
               <select id="deporte" name="deporte" class="form-input form-select">
                 <option value="">{t('form.sport.opt0')}</option>
@@ -350,6 +345,7 @@ const t = useTranslations(lang as keyof typeof ui);
             </button>
             <p class="form-note">{t('form.note')}</p>
           </form>
+        </div>
         </div>
       </div>
     </section>

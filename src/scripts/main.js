@@ -189,75 +189,48 @@ document.addEventListener('DOMContentLoaded', () => {
   renderFormation();
   renderArticles();
 
-  // --- VALIDACIÓN DE FORMULARIO DE CONTACTO ---
+  // --- VALIDACIÓN Y ENVÍO A WHATSAPP ---
   const contactForm = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
 
   if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
+    contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
       
       if (contactForm.checkValidity()) {
-        // Estado de carga
         const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Enviando...';
+        submitBtn.textContent = 'Abriendo WhatsApp...';
         submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.7';
+        submitBtn.style.opacity = '0.9';
+        submitBtn.style.background = '#25d366';
+        submitBtn.style.color = '#fff';
 
-        const nombre = document.getElementById('nombre').value;
-        const email = document.getElementById('email').value;
-        const deporte = document.getElementById('deporte').value;
-        const mensaje = document.getElementById('mensaje').value;
+        const nombre = document.getElementById('nombre')?.value?.trim() || '';
+        const deporteSelect = document.getElementById('deporte');
+        const deporte = (deporteSelect && deporteSelect.value)
+          ? deporteSelect.options[deporteSelect.selectedIndex].text
+          : '';
+        const mensaje = document.getElementById('mensaje')?.value?.trim() || '';
 
-        // 1. Enviar email vía Formspree
-        try {
-          const ENDPOINT = "https://formspree.io/f/TU_FORM_ID"; // ⚠️ Reemplazar con el ID real
-          await fetch(ENDPOINT, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify({
-              nombre,
-              email,
-              deporte,
-              mensaje
-            })
-          });
-        } catch (err) {
-          console.error("Error al enviar el formulario:", err);
-          // Continuamos de todos modos hacia WhatsApp para no bloquear al usuario
-        }
-
-        // 2. Construir mensaje para WhatsApp
-        let waText = `Hola Franco! Soy ${nombre} (${email}). `;
+        let waText = `Hola Franco! Te contacto desde la web. Me llamo ${nombre}`;
         if (deporte) {
-          waText += `Mi deporte/actividad es: ${deporte}. `;
+          waText += `, juego al ${deporte}`;
         }
-        waText += `\n\nMensaje:\n${mensaje}`;
+        waText += `.\n\n${mensaje}`;
 
         const waUrl = `https://wa.me/34614340661?text=${encodeURIComponent(waText)}`;
-
-        // Mostrar estado brevemente y redirigir
-        submitBtn.textContent = 'Redirigiendo a WhatsApp...';
-        submitBtn.style.background = '#25d366'; // Verde WhatsApp
-        submitBtn.style.color = '#fff';
-        
         window.open(waUrl, '_blank');
-        
-        // Restaurar form
+
         setTimeout(() => {
           contactForm.reset();
           submitBtn.textContent = originalText;
           submitBtn.disabled = false;
-          submitBtn.style.opacity = '1';
-          submitBtn.style.background = 'var(--c-accent)';
-          submitBtn.style.color = '#0a0f18';
-        }, 2000);
+          submitBtn.style.opacity = '';
+          submitBtn.style.background = '';
+          submitBtn.style.color = '';
+        }, 1800);
 
       } else {
-        // Mostrar errores nativos de HTML5
         contactForm.reportValidity();
       }
     });

@@ -224,8 +224,7 @@ ul, ol { list-style: none; }
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-8);
+  position: relative;
 }
 .navbar__logo {
   display: flex;
@@ -257,6 +256,7 @@ ul, ol { list-style: none; }
   -webkit-backdrop-filter: blur(10px);
   margin-left: auto;
   gap: 2px;
+  flex-shrink: 0;
 }
 .lang-btn {
   font-size: 0.7rem;
@@ -280,6 +280,9 @@ ul, ol { list-style: none; }
   display: flex;
   align-items: center;
   gap: var(--sp-6);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 .nav-link {
   font-size: var(--fz-sm);
@@ -359,9 +362,11 @@ ul, ol { list-style: none; }
   padding-top: var(--nav-h);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: var(--sp-6);
   max-width: 780px;
+  margin-inline: auto;
 }
 .hero__badge {
   display: inline-flex;
@@ -403,9 +408,6 @@ ul, ol { list-style: none; }
   font-style: italic;
   font-size: var(--fz-md);
   color: var(--c-text-3);
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--c-border);
-  width: 100%;
 }
 .hero__scroll-indicator {
   position: absolute;
@@ -539,6 +541,8 @@ ul, ol { list-style: none; }
   display: flex;
   flex-direction: column;
   gap: var(--sp-6);
+  text-align: center;
+  align-items: center;
 }
 
 .sobre-mi__top-meta {
@@ -547,6 +551,7 @@ ul, ol { list-style: none; }
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-4);
+  width: 100%;
 }
 
 /* Pastilla / Toggle Switch */
@@ -703,6 +708,7 @@ ul, ol { list-style: none; }
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-2);
+  justify-content: center;
 }
 
 /* Prefers Reduced Motion */

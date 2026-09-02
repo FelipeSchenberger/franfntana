@@ -297,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Inicializar toggle sobre mí
   initAboutToggle();
 
-  // --- VALIDACIÓN DE FORMULARIO DE CONTACTO ---
+  // --- VALIDACIÓN Y ENVÍO A WHATSAPP ---
   const contactForm = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
 
@@ -306,31 +306,39 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       
       if (contactForm.checkValidity()) {
-        // Estado de carga
         const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Enviando...';
+        submitBtn.textContent = 'Abriendo WhatsApp...';
         submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.7';
+        submitBtn.style.opacity = '0.9';
+        submitBtn.style.background = '#25d366';
+        submitBtn.style.color = '#fff';
 
-        // Simular envío (Acá iría la lógica real de fetch a un backend o servicio como Formspree)
+        const nombre = document.getElementById('nombre')?.value?.trim() || '';
+        const deporteSelect = document.getElementById('deporte');
+        const deporte = (deporteSelect && deporteSelect.value)
+          ? deporteSelect.options[deporteSelect.selectedIndex].text
+          : '';
+        const mensaje = document.getElementById('mensaje')?.value?.trim() || '';
+
+        let waText = `Hola Franco! Te contacto desde la web. Me llamo ${nombre}`;
+        if (deporte) {
+          waText += `, juego al ${deporte}`;
+        }
+        waText += `.\n\n${mensaje}`;
+
+        const waUrl = `https://wa.me/34614340661?text=${encodeURIComponent(waText)}`;
+        window.open(waUrl, '_blank');
+
         setTimeout(() => {
-          submitBtn.textContent = 'Mensaje Enviado ✓';
-          submitBtn.style.background = '#25d366'; // Verde WhatsApp
-          submitBtn.style.color = '#fff';
           contactForm.reset();
-          
-          // Restaurar botón después de unos segundos
-          setTimeout(() => {
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-            submitBtn.style.opacity = '1';
-            submitBtn.style.background = 'var(--c-accent)';
-            submitBtn.style.color = '#0a0f18';
-          }, 3000);
-        }, 1500);
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '';
+          submitBtn.style.background = '';
+          submitBtn.style.color = '';
+        }, 1800);
 
       } else {
-        // Mostrar errores nativos de HTML5
         contactForm.reportValidity();
       }
     });
